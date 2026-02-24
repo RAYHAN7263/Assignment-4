@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <h1>Job Application Tracker</h1>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <p>Total</p>
+                <h2 id="total-count">8</h2>
+            </div>
+            <div class="stat-card">
+                <p>Interview</p>
+                <h2 id="interview-count" class="text-green">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Rejected</p>
+                <h2 id="rejected-count" class="text-red">0</h2>
+            </div>
+        </div>
+
+        <div class="job-list-header">
+            <div class="header-flex">
+                <h3>Available Jobs</h3>
+                <span class="job-count-text"><span id="job-count-num">8</span> jobs</span>
+            </div>
+            <div class="filter-tabs">
+                <button class="tab active">All</button>
+                <button class="tab">Interview</button>
+                <button class="tab">Rejected</button>
+            </div>
+        </div>
+
+        <div id="job-container">
+            <div class="job-card">
+                <div class="card-header">
+                    <div><h3>Mobile First Corp</h3><p class="role">React Native Developer</p></div>
+                    <button class="delete-icon" onclick="deleteCard(this)">🗑</button>
+                </div>
+                <p class="meta">Remote • Full-time • $120,000 - $175,000</p>
+                <div class="badge">NOT APPLIED</div>
+                <p class="desc">Build cross-platform mobile applications using React Native. Work on products used by millions  of users worldwide.</p>
+                <div class="btn-group">
+                    <button class="btn-int" onclick="handleStatus(this, 'INTERVIEW')">INTERVIEW</button>
+                    <button class="btn-rej" onclick="handleStatus(this, 'REJECTED')">REJECTED</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="card-header">
+                    <div><h3>WebFlow Agency</h3><p class="role">Web Designer & Developer</p></div>
+                    <button class="delete-icon" onclick="deleteCard(this)">🗑</button>
+                </div>
+                <p class="meta">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
+                <div class="badge">NOT APPLIED</div>
+                <p class="desc">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+                <div class="btn-group">
+                    <button class="btn-int" onclick="handleStatus(this, 'INTERVIEW')">INTERVIEW</button>
+                    <button class="btn-rej" onclick="handleStatus(this, 'REJECTED')">REJECTED</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="card-header">
+                    <div><h3>DataViz Solutions</h3><p class="role">Data Visualization Specialist</p></div>
+                    <button class="delete-icon" onclick="deleteCard(this)">🗑</button>
+                </div>
+                <p class="meta">Boston, MA • Full-time • $125,000 - $165,000</p>
+                <div class="badge">NOT APPLIED</div>
+                <p class="desc">Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.
+</p>
+                <div class="btn-group">
+                    <button class="btn-int" onclick="handleStatus(this, 'INTERVIEW')">INTERVIEW</button>
+                    <button class="btn-rej" onclick="handleStatus(this, 'REJECTED')">REJECTED</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="card-header">
+                    <div><h3>CloudFirst Inc</h3><p class="role">Backend Developer</p></div>
+                    <button class="delete-icon" onclick="deleteCard(this)">🗑</button>
+                </div>
+                <p class="meta">Seattle, WA • Full-time • $140,000 - $190,000</p>
+                <div class="badge">NOT APPLIED</div>
+                <p class="desc">Design and maintain scalable backend systems using Python and AWS.Work with modern DevOps practices and cloud infrastructure</p>
+                <div class="btn-group">
+                    <button class="btn-int" onclick="handleStatus(this, 'INTERVIEW')">INTERVIEW</button>
+                    <button class="btn-rej" onclick="handleStatus(this, 'REJECTED')">REJECTED</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="card-header">
+                    <div><h3>Innovation Labs</h3><p class="role">UI/UX Engineer</p></div>
+                    <button class="delete-icon" onclick="deleteCard(this)">🗑</button>
+                </div>
+                <p class="meta">Austin, TX • Full-time • $110,000 - $150,000</p>
+                <div class="badge">NOT APPLIED</div>
+                <p class="desc">Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development expertise required.</p>
+                <div class="btn-group">
+                    <button class="btn-int" onclick="handleStatus(this, 'INTERVIEW')">INTERVIEW</button>
+                    <button class="btn-rej" onclick="handleStatus(this, 'REJECTED')">REJECTED</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="card-header">
+                    <div><h3>MegaCorp Solutions</h3><p class="role">JavaScript Developer</p></div>
+                    <button class="delete-icon" onclick="deleteCard(this)">🗑</button>
+                </div>
+                <p class="meta">New York, NY • Full-time • $130,000 - $170,000</p>
+                <div class="badge">NOT APPLIED</div>
+                <p class="desc">Build enterprise applications with JavaScript and modern frameworks.We offer competitive compensation, health insurance, and professional development opportunities.</p>
+                <div class="btn-group">
+                    <button class="btn-int" onclick="handleStatus(this, 'INTERVIEW')">INTERVIEW</button>
+                    <button class="btn-rej" onclick="handleStatus(this, 'REJECTED')">REJECTED</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="card-header">
+                    <div><h3>StartupXYZ</h3><p class="role">Full Stack Engineer</p></div>
+                    <button class="delete-icon" onclick="deleteCard(this)">🗑</button>
+                </div>
+                <p class="meta">Remote • Full-time • $120,000 - $160,000</p>
+                <div class="badge">NOT APPLIED</div>
+                <p class="desc">Join our fast-growing startup and work on our core platform using Node.js and React required. Great benefits and equity package included.</p>
+                <div class="btn-group">
+                    <button class="btn-int" onclick="handleStatus(this, 'INTERVIEW')">INTERVIEW</button>
+                    <button class="btn-rej" onclick="handleStatus(this, 'REJECTED')">REJECTED</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="card-header">
+                    <div><h3>TechCorp Industries</h3><p class="role">Senior Frontend Developer</p></div>
+                    <button class="delete-icon" onclick="deleteCard(this)">🗑</button>
+                </div>
+                <p class="meta">San Francisco, CA • Full-time • $150,000 - $175,000</p>
+                <div class="badge">NOT APPLIED</div>
+                <p class="desc">We are looking for an experienced Frontend Developer to build scalable web applications  using React and TypeScript. You will work with a talented team on cutting-edge projects.</p>
+                <div class="btn-group">
+                    <button class="btn-int" onclick="handleStatus(this, 'INTERVIEW')">INTERVIEW</button>
+                    <button class="btn-rej" onclick="handleStatus(this, 'REJECTED')">REJECTED</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="empty-message" class="no-jobs-state">
+    <img src="./jobs.png" alt="">
+    <h2>No jobs available</h2>
+    <p>Check back later for new job opportunities</p>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
